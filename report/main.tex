@@ -1,0 +1,369 @@
+\documentclass[11pt, a4paper]{article}
+
+% ── Encoding & Language ──────────────────────────────────────────────
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[vietnamese]{babel}
+
+% ── Page Layout ──────────────────────────────────────────────────────
+\usepackage[
+  a4paper,
+  top=2.5cm, bottom=2.5cm,
+  left=3cm,  right=2.5cm,
+  headheight=14pt
+]{geometry}
+
+% ── Typography ───────────────────────────────────────────────────────
+\usepackage{microtype}          % Better text justification
+\usepackage{setspace}
+\setstretch{1.25}               % Comfortable line spacing
+\usepackage{parskip}            % Space between paragraphs, no indent
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt plus 2pt minus 1pt}
+
+% ── Fonts ────────────────────────────────────────────────────────────
+\usepackage{lmodern}
+
+% ── Math ─────────────────────────────────────────────────────────────
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+
+% ── Colors ───────────────────────────────────────────────────────────
+\usepackage{xcolor}
+\definecolor{fptblue}{RGB}{0, 82, 155}
+\definecolor{codeblue}{RGB}{0, 0, 180}
+\definecolor{codegreen}{RGB}{0, 120, 0}
+\definecolor{codeorange}{RGB}{200, 80, 0}
+\definecolor{codebg}{RGB}{248, 248, 248}
+\definecolor{coderule}{RGB}{200, 200, 200}
+
+% ── Graphics ─────────────────────────────────────────────────────────
+\usepackage{graphicx}
+\usepackage{float}
+
+% ── Tables ───────────────────────────────────────────────────────────
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+
+% ── Code Listings ────────────────────────────────────────────────────
+\usepackage{listings}
+\lstset{
+  basicstyle    = \ttfamily\small,
+  breaklines    = true,
+  frame         = single,
+  framesep      = 4pt,
+  rulecolor     = \color{coderule},
+  backgroundcolor = \color{codebg},
+  keywordstyle  = \color{codeblue}\bfseries,
+  commentstyle  = \color{codegreen}\itshape,
+  stringstyle   = \color{codeorange},
+  numbers       = left,
+  numberstyle   = \tiny\color{gray},
+  numbersep     = 8pt,
+  xleftmargin   = 15pt,
+  xrightmargin  = 5pt,
+  aboveskip     = 10pt,
+  belowskip     = 10pt,
+  captionpos    = b,
+}
+
+% ── Header & Footer ──────────────────────────────────────────────────
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\fancyhead[L]{\small\textcolor{fptblue}{\textbf{DIC201}} — Báo cáo Đồ án môn học}
+\fancyhead[R]{\small Vũ Tùng Minh — SE201043}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\small\textcolor{gray}{Đại học FPT}}
+
+% ── Section Formatting ───────────────────────────────────────────────
+\usepackage{titlesec}
+\titleformat{\section}
+  {\large\bfseries\color{fptblue}}
+  {\thesection.}{0.6em}{}
+
+\titleformat{\subsection}
+  {\normalsize\bfseries\color{fptblue!80!black}}
+  {\thesubsection.}{0.5em}{}
+
+\titlespacing{\section}{0pt}{18pt}{8pt}
+\titlespacing{\subsection}{0pt}{12pt}{4pt}
+
+% ── Hyperlinks ───────────────────────────────────────────────────────
+\usepackage{hyperref}
+\hypersetup{
+  colorlinks  = true,
+  linkcolor   = fptblue,
+  citecolor   = fptblue,
+  urlcolor    = fptblue,
+  pdftitle    = {Thiết kế và Thực thi Mạch Mã hóa 4-sang-2},
+  pdfauthor   = {Vũ Tùng Minh},
+}
+
+% ── Caption Formatting ───────────────────────────────────────────────
+\usepackage[
+  font=small,
+  labelfont={bf,color=fptblue},
+  labelsep=period,
+  justification=centering
+]{caption}
+
+% ── Abstract Box ─────────────────────────────────────────────────────
+\usepackage{tcolorbox}
+\tcbuselibrary{skins}
+\newtcolorbox{abstractbox}{
+  enhanced,
+  colback  = fptblue!5!white,
+  colframe = fptblue,
+  arc      = 4pt,
+  boxrule  = 0.6pt,
+  left     = 10pt, right = 10pt,
+  top      = 8pt,  bottom = 8pt,
+  title    = {\small\bfseries\color{white} TÓM TẮT (Abstract)},
+  attach boxed title to top left = {yshift=-2mm, xshift=8pt},
+  boxed title style = {colback=fptblue, arc=3pt, boxrule=0pt},
+}
+
+% ─────────────────────────────────────────────────────────────────────
+%  DOCUMENT
+% ─────────────────────────────────────────────────────────────────────
+\begin{document}
+
+% ── Cover ────────────────────────────────────────────────────────────
+\thispagestyle{empty}
+\begin{center}
+  \includegraphics[width=5cm]{fpt_logo.png}\\[0.8cm]
+  {\color{fptblue}\rule{\linewidth}{0.5pt}}\\[0.4cm]
+  {\LARGE\bfseries\color{fptblue} THIẾT KẾ VÀ THỰC THI\\[0.2em]
+   MẠCH MÃ HÓA 4-SANG-2}\\[0.4cm]
+  {\color{fptblue}\rule{\linewidth}{0.5pt}}\\[0.6cm]
+  {\large Báo cáo Đồ án môn học \textbf{DIC201}}\\[1.2cm]
+
+  \begin{tabular}{rl}
+    \textbf{Sinh viên thực hiện:} & Nhóm 7: Vũ Tùng Minh, Phạm Trần Gia Long, Mai Vũ Duy Hưng \\[4pt]
+    \textbf{Trưởng nhóm:}                & Vũ Tùng Minh - SE201043 \\[4pt]
+    \textbf{Lớp:}                 & IC2010 \\[4pt]
+    \textbf{Trường:}              & Đại học FPT \\[4pt]
+    \textbf{Ngày nộp:}            & \today \\
+  \end{tabular}\\[1.5cm]
+\end{center}
+\newpage
+
+% ── Abstract ─────────────────────────────────────────────────────────
+\setcounter{page}{1}
+\begin{abstractbox}
+Bài báo cáo này trình bày quy trình toàn diện nhằm thiết kế và hiện thực hóa một mạch mã hóa (Encoder) 4-sang-2, bắt đầu từ việc phân tích lý thuyết logic toán học cho đến thi công mạch vật lý trên bo mạch in (PCB). Quá trình được chia thành các giai đoạn tuần tự: thiết lập bảng sự thật, tối ưu hóa biểu thức Boolean, thiết kế sơ đồ nguyên lý, mô phỏng kiểm chứng và cuối cùng là bố trí mạch in. Kết quả cho thấy mạch hoạt động ổn định và bám sát các nguyên lý số cơ bản, đồng thời cũng bộc lộ những hạn chế của cấu trúc mã hóa tiêu chuẩn, từ đó mở ra hướng tối ưu hóa với mạch mã hóa ưu tiên (Priority Encoder).
+\end{abstractbox}
+
+\vspace{12pt}
+
+% ─────────────────────────────────────────────────────────────────────
+\section{Giới thiệu (Introduction)}
+% ─────────────────────────────────────────────────────────────────────
+
+Trong các hệ thống kỹ thuật số hiện đại, việc nén và chuyển đổi dữ liệu đóng vai trò cốt lõi để tối ưu hóa đường truyền và tài nguyên xử lý. Mạch mã hóa (Encoder) là một vi mạch logic tổ hợp thực hiện chức năng chuyển đổi một tập hợp các tín hiệu đầu vào thành một mã nhị phân có độ dài nhỏ hơn. Về mặt lý thuyết, một bộ mã hóa tiêu chuẩn có tối đa $2^n$ đường dữ liệu đầu vào và tạo ra $n$ đường dữ liệu đầu ra \cite{mano}.
+
+Bài toán đặt ra trong nghiên cứu này là thiết kế một mạch \textbf{4-to-2 Encoder}. Đây là một bài toán cơ bản nhưng bao hàm đầy đủ các bước thiết yếu của quy trình kỹ thuật: từ việc hiểu rõ yêu cầu hệ thống, xây dựng mô hình toán học, thiết kế cấp cổng (gate-level) đến việc hiện thực hóa vật lý. Mục tiêu của bài viết không dừng lại ở việc thiết kế lý thuyết mà còn tập trung vào tính khả thi khi triển khai trên mạch in (PCB) sử dụng công nghệ IC họ TTL/CMOS thực tế.
+
+% ─────────────────────────────────────────────────────────────────────
+\section{Phương pháp (Methods)}
+% ─────────────────────────────────────────────────────────────────────
+
+Quy trình thiết kế được tiến hành theo phương pháp tiếp cận từ trên xuống (top-down), tuân thủ chặt chẽ nguyên tắc thiết kế mạch logic tổ hợp.
+
+\subsection{Xác định Bài toán và Lập Bảng sự thật}
+
+Mạch 4-to-2 Encoder nhận 4 đầu vào, ký hiệu là $D_0, D_1, D_2, D_3$. Trong điều kiện hoạt động chuẩn, tại bất kỳ thời điểm nào, chỉ có duy nhất một đầu vào mang giá trị logic CAO (mức~1), các đầu vào còn lại mang giá trị THẤP (mức~0). Mạch sẽ xuất ra 2 tín hiệu đầu ra nhị phân $Y_1, Y_0$ tương ứng với chỉ số của đầu vào đang kích hoạt. Từ nguyên lý này, bảng sự thật (Truth Table) được thiết lập.
+
+\subsection{Tối ưu hóa Hàm Boolean}
+
+Sau khi có bảng sự thật, các biểu thức Boolean cho đầu ra $Y_1$ và $Y_0$ được trích xuất bằng cách thiết lập tổng các tích (SOP — Sum of Products) đối với các trạng thái đầu ra bằng~1. Quá trình tối ưu hóa này không đòi hỏi sử dụng bìa Karnaugh phức tạp do tính chất phân mảnh của ma trận đầu vào.
+
+\subsection{Thiết kế Sơ đồ logic và Mô phỏng}
+
+Dựa trên phương trình toán học đã được rút gọn, sơ đồ nguyên lý (Schematic) được vẽ ra. Để kiểm tra tính đúng đắn trước khi thi công, một mã VHDL (VHSIC Hardware Description Language) mô tả hành vi của mạch được biên soạn. Trình mô phỏng (Waveform Editor) được sử dụng để giả lập các trường hợp tín hiệu kích thích và đối chiếu dạng sóng đầu ra với bảng sự thật \cite{tocci}.
+
+\subsection{Triển khai Mạch in (PCB)}
+
+Bước cuối cùng là hiện thực hóa sơ đồ trên công cụ thiết kế PCB. Ở mức độ cơ bản, thiết kế sử dụng IC họ TTL (chẳng hạn 74LS32 chứa 4 cổng OR 2 đầu vào). Các tham số thực tế như Fan-out, khả năng chống nhiễu (noise margin) và chiều rộng đường mạch (trace width) được tính toán để đảm bảo tính toàn vẹn của tín hiệu \cite{datasheet}.
+
+% ─────────────────────────────────────────────────────────────────────
+\section{Kết quả (Results)}
+% ─────────────────────────────────────────────────────────────────────
+
+\subsection{Hệ phương trình Logic}
+
+Bảng~\ref{tab:truthtable} thể hiện bảng sự thật của mạch 4-to-2 Encoder. Lưu ý rằng biến $D_0$ không ảnh hưởng đến trạng thái mức~1 của bất kỳ đầu ra nào.
+
+\begin{table}[H]
+  \centering
+  \caption{Bảng sự thật của mạch 4-to-2 Encoder}
+  \label{tab:truthtable}
+  \setstretch{1.1}
+  \begin{tabular}{cccc|cc}
+    \toprule
+    \multicolumn{4}{c|}{\textbf{Đầu vào (Inputs)}} &
+    \multicolumn{2}{c}{\textbf{Đầu ra (Outputs)}} \\
+    \midrule
+    $D_3$ & $D_2$ & $D_1$ & $D_0$ & $Y_1$ & $Y_0$ \\
+    \midrule
+    0 & 0 & 0 & 1 & 0 & 0 \\
+    0 & 0 & 1 & 0 & 0 & 1 \\
+    0 & 1 & 0 & 0 & 1 & 0 \\
+    1 & 0 & 0 & 0 & 1 & 1 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Từ bảng sự thật, thay vì sử dụng bìa Karnaugh 4 biến (với 16 ô) một cách máy móc, ta phân tích đặc thù của mạch. Một mạch mã hóa tiêu chuẩn chỉ cho phép 1 ngõ vào kích cực tại một thời điểm (one-hot encoding). Điều này đồng nghĩa với việc 12 tổ hợp ngõ vào còn lại trong ma trận 16 ô là các trạng thái ``không quan tâm'' (Don't Care — ký hiệu là~$X$). Sự phân mảnh dữ liệu này khiến việc thiết lập K-map trở nên cồng kềnh và dư thừa. Thay vào đó, ta áp dụng trực tiếp phương pháp Tổng các tích (SOP) cho các hàng có giá trị đầu ra bằng~1:
+
+\begin{itemize}
+  \item \textbf{Đối với $Y_0$:} Bằng 1 khi $D_1 = 1$ (và các ngõ khác bằng 0) \emph{hoặc} khi $D_3 = 1$ (và các ngõ khác bằng 0). Do bỏ qua các trạng thái không hợp lệ (Don't Care), ta rút gọn trực tiếp thành: $Y_0 = D_1 + D_3$.
+  \item \textbf{Đối với $Y_1$:} Bằng 1 khi $D_2 = 1$ \emph{hoặc} khi $D_3 = 1$. Tương tự, ta có: $Y_1 = D_2 + D_3$.
+\end{itemize}
+
+Hệ phương trình logic tối giản cuối cùng:
+\begin{align}
+  Y_0 &= D_1 + D_3 \label{eq:y0} \\
+  Y_1 &= D_2 + D_3 \label{eq:y1}
+\end{align}
+
+Kết quả toán học này cho thấy chúng ta chỉ cần \textbf{hai cổng OR 2 đầu vào} để thiết kế toàn bộ mạch.
+
+\subsection{Áp dụng định lý De Morgan cho cổng NAND}
+
+Để hiện thực hóa bằng IC SN74LS00N (4 cổng NAND 2 đầu vào), ta áp dụng định lý De Morgan: $A + B = \overline{\overline{A} \cdot \overline{B}}$.
+
+Thông thường, việc chuyển từ OR sang NAND đòi hỏi 3 cổng NAND (2 cổng làm bộ đảo NOT, 1 cổng thực hiện phép AND-Invert). Tuy nhiên, bằng cách sử dụng nút nhấn nối GND với điện trở Pull-up, ta tạo ra các tín hiệu ngõ vào kích hoạt mức thấp ($s_i = \overline{D_i}$). Khi đó:
+\begin{align}
+  Y_0 &= D_1 + D_3 = \overline{\overline{D_1} \cdot \overline{D_3}}
+       = \overline{s_1 \cdot s_3} = \mathrm{NAND}(s_1,\, s_3) \\
+  Y_1 &= D_2 + D_3 = \overline{\overline{D_2} \cdot \overline{D_3}}
+       = \overline{s_2 \cdot s_3} = \mathrm{NAND}(s_2,\, s_3)
+\end{align}
+
+Nhờ kỹ thuật này, mạch chỉ cần sử dụng \textbf{2 cổng NAND} để thực hiện toàn bộ chức năng mã hóa, tiết kiệm 1 cổng NAND so với cách tiếp cận thông thường.
+
+\subsection{Mô phỏng VHDL và Dạng sóng (Waveform)}
+
+Để số hóa thiết kế và xác nhận phương trình logic, đoạn mã VHDL sau được xây dựng để đối chiếu:
+
+\begin{lstlisting}[language=VHDL, caption={Mô tả VHDL của mạch 4-to-2 Encoder (kiến trúc Dataflow)}, label={lst:vhdl}]
+library ieee;
+use ieee.std_logic_1164.all;
+
+entity encoder_4to2 is
+    port (
+        D : in  std_logic_vector(3 downto 0);
+        Y : out std_logic_vector(1 downto 0)
+    );
+end encoder_4to2;
+
+architecture dataflow of encoder_4to2 is
+begin
+    -- Output logic based on Boolean expressions
+    Y(0) <= D(1) or D(3);
+    Y(1) <= D(2) or D(3);
+end dataflow;
+\end{lstlisting}
+
+Kết quả chạy mô phỏng (Testbench) được xuất ra file \texttt{.vcd} và phân tích thông qua phần mềm PulseView, thể hiện tại Hình~\ref{fig:waveform_pulseview}.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{pulseview.png}
+  \caption{Dạng sóng mô phỏng VHDL xuất từ PulseView. Bốn chu kỳ đầu tiên minh chứng mạch hoạt động chuẩn xác theo Bảng~\ref{tab:truthtable}. Tuy nhiên, tại chu kỳ thứ năm (khi $D_1{=}1$ và $D_2{=}1$ đồng thời), ngõ ra $Y$ xuất hiện sai số logic ($Y{=}11$), trực tiếp minh chứng cho lỗ hổng ``đa trạng thái'' của mạch Encoder tiêu chuẩn.}
+  \label{fig:waveform_pulseview}
+\end{figure}
+
+Dạng sóng cho thấy khi cấp các vector kiểm tra ngẫu nhiên đảm bảo điều kiện ``One-Hot'' (chỉ một bit $D$ bằng~'1'), tín hiệu đầu ra $Y$ lập tức đảo trạng thái tương ứng. Tuy nhiên, hình ảnh cũng phơi bày rõ ràng sai lệch logic khi vi phạm điều kiện đầu vào, củng cố cho các lập luận ở phần Thảo luận tiếp theo.
+
+\subsection{Mô hình Vật lý và Thiết kế PCB}
+
+Kết quả bố trí mạch in (Layout) hoàn chỉnh được mô phỏng ở cấp độ phần mềm. Mạch yêu cầu nguồn cấp 5\,V DC chuẩn cho IC TTL.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.9\linewidth]{schem.png}
+  \caption{Sơ đồ nguyên lý của mạch mã hóa 4-to-2 hiện thực trên PCB.}
+  \label{fig:schematic}
+\end{figure}
+
+Các khối chức năng chính trên mạch bao gồm:
+
+\begin{itemize}
+  \item \textbf{Khối Input:} Sử dụng nút nhấn 12$\times$12\,mm kết hợp điện trở Pull-up $10\,\mathrm{k\Omega}$ và tụ gốm $10\,\mathrm{pF}$ để lọc nhiễu tiếp điểm (Debouncing).
+  \item \textbf{Khối Nguồn:} Sử dụng \textit{Pin Header 1$\times$02} làm cổng cấp nguồn vật lý. Tụ hóa $100\,\mathrm{nF}$ được đặt sát chân VCC (14) và GND (7) của IC 74LS00 để ổn định điện áp.
+  \item \textbf{Khối Output:} LED 3\,V kết hợp điện trở hạn dòng $220\,\Omega$ để hiển thị mã nhị phân.
+\end{itemize}
+
+\subsection{Thiết kế Mạch in (PCB Layout)}
+
+Quá trình Layout tuân thủ các quy tắc thiết kế (Design Rules) nghiêm ngặt:
+
+\begin{itemize}
+  \item \textbf{Lớp đồng (Layer):} Mạch thiết kế 1 lớp (Single-sided) trên lớp \textbf{B.Cu} (Bottom Copper) để thuận tiện cho việc gia công thủ công.
+  \item \textbf{Độ rộng đường mạch:} Dây nguồn (VCC/GND) đạt 0.6\,mm; dây tín hiệu đạt 0.3\,mm.
+  \item \textbf{Đổ đồng (Copper Pour):} Toàn bộ diện tích trống ở lớp Bottom được phủ đồng và nối với Net \textbf{GND}. Kỹ thuật này giúp giảm trở kháng đường hồi và triệt tiêu nhiễu EMI từ các cổng logic TTL.
+\end{itemize}
+
+\begin{figure}[H]
+  \centering
+  \begin{minipage}[t]{0.47\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{copper_layer.png}
+    \caption*{\small\textit{Lớp F.Cu và B.Cu với vùng đổ đồng GND.}}
+  \end{minipage}
+  \hfill
+  \begin{minipage}[t]{0.47\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{main.png}
+    \caption*{\small\textit{Mô phỏng mạch hoàn thiện sau lắp ráp.}}
+  \end{minipage}
+  \caption{Kết quả thiết kế PCB hoàn chỉnh.}
+  \label{fig:pcb_kicad}
+\end{figure}
+
+% ─────────────────────────────────────────────────────────────────────
+\section{Thảo luận (Discussion)}
+% ─────────────────────────────────────────────────────────────────────
+
+Mạch 4-to-2 Encoder cơ bản đã được thiết kế thành công bằng biểu thức Boolean rút gọn. Thiết kế đạt được tính tối ưu về mặt không gian và linh kiện (chỉ sử dụng nửa con IC 74LS00). Tuy nhiên, nếu xét trên bình diện thực tiễn và tính chịu lỗi của hệ thống, thiết kế này tồn tại một rủi ro lớn: \textbf{Lỗi đa trạng thái (Multiple-input error)}.
+
+Nếu người dùng hoặc nhiễu tín hiệu làm cho $D_1$ và $D_2$ cùng mang mức logic~1 đồng thời, đầu ra sẽ là $Y_1 = 1$ và $Y_0 = 1$. Mã đầu ra này tương đương với trạng thái kích hoạt của $D_3$, dẫn đến sai lệch dữ liệu nghiêm trọng. Đây là một điểm mù kinh điển khi chỉ dựa vào lý thuyết lý tưởng.
+
+Để khắc phục, trong thực tế công nghiệp, mạch \textbf{Mã hóa Ưu tiên (Priority Encoder)} được áp dụng. Mạch ưu tiên sẽ gán trọng số cho các đầu vào và chỉ xuất ra mã nhị phân của đầu vào có mức độ ưu tiên cao nhất~\cite{tocci}.
+
+Ngoài ra, việc triển khai ra PCB buộc người thiết kế phải đối mặt với các vấn đề vật lý không có trong bảng sự thật như: điện dung ký sinh, dòng điện tiêu thụ tĩnh, và sụt áp.
+
+% ─────────────────────────────────────────────────────────────────────
+\section{Kết luận (Conclusion)}
+% ─────────────────────────────────────────────────────────────────────
+
+Bài báo cáo đã hoàn thành việc nghiên cứu và thiết kế một mạch 4-to-2 Encoder từ mức trừu tượng (Bảng sự thật, Đại số Boolean) đến mức vật lý cụ thể (PCB, IC). Quy trình này chứng minh rằng việc thiết kế phần cứng số không chỉ là việc lắp ráp các cổng logic một cách cơ học, mà là quá trình tư duy có hệ thống, đối chiếu giữa lý thuyết và thực tiễn. Việc nhận thức được giới hạn của bộ mã hóa tiêu chuẩn và đề xuất nâng cấp lên bộ mã hóa ưu tiên là bước đệm quan trọng để phát triển các hệ thống số cấp cao hơn.
+
+% ─────────────────────────────────────────────────────────────────────
+\begin{thebibliography}{9}
+
+\bibitem{mano}
+M.~Morris Mano and Michael D.~Ciletti,
+\textit{Digital Design: With an Introduction to the Verilog HDL},
+5th~ed. Pearson, 2012.
+
+\bibitem{tocci}
+Ronald J.~Tocci, Neal Widmer, and Greg Moss,
+\textit{Digital Systems: Principles and Applications},
+11th~ed. Pearson, 2010.
+
+\bibitem{datasheet}
+Texas Instruments,
+\textit{SN74LS00 Quad 2-Input NAND Gates Datasheet},
+Revised 1983.
+
+\end{thebibliography}
+
+\end{document}
