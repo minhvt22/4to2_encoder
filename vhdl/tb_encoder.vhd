@@ -7,13 +7,13 @@ end tb_encoder;
 architecture behavior of tb_encoder is
     -- Khai bao linh kien khop voi ten port trong bai cua ban (A thay vi Y)
     component encoder_4to2
-        port(D : in std_logic_vector(3 downto 0); A : out std_logic_vector(1 downto 0));
+        port(D : in std_logic_vector(3 downto 0); Y : out std_logic_vector(1 downto 0));
     end component;
     
     signal D_in : std_logic_vector(3 downto 0) := "0000";
     signal A_out : std_logic_vector(1 downto 0);
 begin
-    uut: encoder_4to2 port map (D => D_in, A => A_out);
+    uut: encoder_4to2 port map (D => D_in, Y => A_out);
     
     stim_proc: process
     begin
